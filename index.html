@@ -28,16 +28,16 @@ h1,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;m
 #app{position:relative;height:100%;max-width:1240px;margin:auto;padding:14px 16px;display:grid;gap:12px;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 #top{display:flex;gap:8px;align-items:center}
 #tabs{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px;scrollbar-width:none}
-#tabs button,#snd,#plus{flex:none;height:52px;border-radius:26px;background:#fff;color:#22252e;display:flex;align-items:center;gap:7px;padding:0 15px 0 9px;font-weight:700;box-shadow:0 2px 0 #0003}
+#tabs button,#snd,#plus,#full{flex:none;height:52px;border-radius:26px;background:#fff;color:#22252e;display:flex;align-items:center;gap:7px;padding:0 15px 0 9px;font-weight:700;box-shadow:0 2px 0 #0003}
 #tabs svg{width:36px;height:36px}
 #tabs [aria-selected=true]{background:#22252e;color:#fff}
 #tabs b{background:var(--trim);color:#fff;border-radius:12px;min-width:24px;padding:1px 7px;font-size:14px;text-align:center}
 #brand{font:600 28px Fredoka,sans-serif;color:var(--brand);padding:0 6px 0 4px}@media(max-width:900px){#brand{font-size:23px;padding:0}#tabs{gap:5px}#tabs svg{width:31px}#tabs button{gap:4px}}@media(max-width:560px){#brand{display:none}}
-#snd,#plus{width:52px;padding:0;justify-content:center}#snd svg,#plus svg{width:26px}
+#snd,#plus,#full{width:52px;padding:0;justify-content:center}#snd svg,#plus svg,#full svg{width:26px}
 #tabs span{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tabs.tight button:not([aria-selected=true]) span{display:none}#tabs.tight button{padding-right:9px}
 </style>
 <main id="app">
-<div id="top"><span id="brand">Todoro</span><div id="tabs" role="tablist" aria-label="Lists"></div><button id="plus" aria-label="New list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="snd" aria-label="Sound"></button></div>
+<div id="top"><span id="brand">Todoro</span><div id="tabs" role="tablist" aria-label="Lists"></div><button id="plus" aria-label="New list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="snd" aria-label="Sound"></button></div>
 
 <style>
 #sheet{background:var(--paper);border-radius:14px;box-shadow:0 10px 0 #0002,0 14px 34px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}
@@ -420,7 +420,11 @@ $('ldel').onclick=()=>{const id=L.id,own=[...items].filter(([,o])=>o.page===id&&
   const p=pages.find(p=>p.id===id),l={kind:'list',name:p.name,icon:p.btn,theme:p.theme,at:p.at};$('ld').close();
   put('L-'+id,{...l,off:true});own.forEach(([i])=>put(i,{gone:true}));store('page',cur.id);
   toast('Deleted '+p.name,()=>{put('L-'+id,{...l,off:false});own.forEach(([i,o])=>put(i,{...o,gone:false}));show(pages.find(p=>p.id===id))})};
-render();
+/* Full screen button: only shown when the browser's own bar is visible. */
+const inApp=matchMedia('(display-mode:standalone),(display-mode:fullscreen)'),fs=()=>{$('full').hidden=!document.fullscreenEnabled||!!document.fullscreenElement||inApp.matches;fit()};
+$('full').onclick=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>toast('Full screen isn’t available here'));
+document.addEventListener('fullscreenchange',fs);inApp.addEventListener?.('change',fs);
+render();fs();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
