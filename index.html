@@ -420,10 +420,10 @@ $('ldel').onclick=()=>{const id=L.id,own=[...items].filter(([,o])=>o.page===id&&
   const p=pages.find(p=>p.id===id),l={kind:'list',name:p.name,icon:p.btn,theme:p.theme,at:p.at};$('ld').close();
   put('L-'+id,{...l,off:true});own.forEach(([i])=>put(i,{gone:true}));store('page',cur.id);
   toast('Deleted '+p.name,()=>{put('L-'+id,{...l,off:false});own.forEach(([i,o])=>put(i,{...o,gone:false}));show(pages.find(p=>p.id===id))})};
-/* Full screen button: only shown when the browser's own bar is visible. */
-const inApp=matchMedia('(display-mode:standalone),(display-mode:fullscreen)'),fs=()=>{$('full').hidden=!document.fullscreenEnabled||!!document.fullscreenElement||inApp.matches;fit()};
+/* Full screen button: shown whenever the page isn't already full screen, however it was opened. */
+const fs=()=>{$('full').hidden=!document.documentElement.requestFullscreen||!!document.fullscreenElement;fit()};
 $('full').onclick=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>toast('Full screen isn’t available here'));
-document.addEventListener('fullscreenchange',fs);inApp.addEventListener?.('change',fs);
+document.addEventListener('fullscreenchange',fs);
 render();fs();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
