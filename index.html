@@ -129,6 +129,8 @@ dialog::backdrop{background:#0008}
 #lb{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;position:sticky;bottom:0;background:#fff;padding:10px 0 2px}
 #lb button{min-height:50px;padding:0 20px;border-radius:12px;font-weight:700;background:#eef0f5}#lb #lsave{background:#22252e;color:#fff}#lb #ldel{color:#b3261e;margin-right:auto;background:none;padding:0 4px}
 </style>
+<style>#home{position:fixed;right:10px;bottom:10px;z-index:5;width:44px;height:44px;border-radius:50%;background:#fff;color:#22252e;display:grid;place-items:center;opacity:.85;box-shadow:0 2px 6px #0004}#home svg{width:24px}</style>
+<a id="home" href="../family/" aria-label="Family home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></a>
 <dialog id="ld" aria-labelledby="lh"><form id="lf"><h2 id="lh" tabindex="-1" autofocus></h2><label>Name<input id="ln" maxlength="30" autocomplete="off"></label>
 <div class="lab">Icon</div><div class="pk" id="li"></div><div class="lab">Background and animal</div><div class="pk" id="lt"></div>
 <div id="lb"><button type="button" id="ldel"></button><button type="button" id="lx">Cancel</button><button id="lsave"></button></div></form></dialog>
